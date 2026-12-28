@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block language %}{{ section.lang }}{% endblock language %}
+{% block content %}
+    <article>
+        <h1>{{ section.title }}</h1>
+
+        {% if section.content %}
+        <div class="markdown-content my-2">
+            {{ section.content | safe }}
+        </div>
+        {% endif %}
+
+        <ul class="my-2">
+            {% for page in section.pages %}
+            <li>
+                <a href="{{ page.permalink }}"><time datetime="{{ page.date }}">{{ page.date | date(format="%A, %-d %B %Y") }}</time></a>
+            </li>
+            {% endfor %}
+        </ul>
+    </article>
+{% endblock content %}
